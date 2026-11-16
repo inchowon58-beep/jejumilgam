@@ -1,15 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { CheckCircle2, Phone, Send } from "lucide-react";
-import { PRODUCTS, SITE } from "@/lib/site";
+import { CheckCircle2, Minus, Phone, Plus, Send } from "lucide-react";
+import { ORDER_PRODUCT, SITE } from "@/lib/site";
 
 type FormState = {
   name: string;
   phone: string;
   address: string;
-  product: string;
-  quantity: string;
   memo: string;
 };
 
@@ -17,16 +15,25 @@ const initial: FormState = {
   name: "",
   phone: "",
   address: "",
-  product: "5kg",
-  quantity: "1",
   memo: "",
 };
 
+function formatWon(n: number) {
+  return n.toLocaleString("ko-KR");
+}
+
 export default function OrderForm() {
   const [form, setForm] = useState<FormState>(initial);
+  const [boxCount, setBoxCount] = useState(1);
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  const totalAmount = boxCount * ORDER_PRODUCT.unitPrice;
+
+  function changeBoxes(delta: number) {
+    setBoxCount((n) => Math.max(1, Math.min(99, n + delta)));
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -37,7 +44,12 @@ export default function OrderForm() {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          product: ORDER_PRODUCT.id,
+          quantity: String(boxCount),
+          totalAmount,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "주문 접수에 실패했습니다.");
@@ -71,6 +83,7 @@ export default function OrderForm() {
               onClick={() => {
                 setDone(false);
                 setForm(initial);
+                setBoxCount(1);
               }}
             >
               다시 작성하기
@@ -134,34 +147,44 @@ export default function OrderForm() {
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="field">
-              <label htmlFor="product">상품 선택</label>
-              <select
-                id="product"
-                value={form.product}
-                onChange={(e) => setForm({ ...form, product: e.target.value })}
-              >
-                {PRODUCTS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} ({p.weight})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="quantity">수량</label>
-              <select
-                id="quantity"
-                value={form.quantity}
-                onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-              >
-                {["1", "2", "3", "4", "5"].map((n) => (
-                  <option key={n} value={n}>
-                    {n}박스
-                  </option>
-                ))}
-              </select>
+          <div className="field">
+            <span className="mb-1.5 block text-sm font-semibold text-[var(--navy)]">상품 · 수량</span>
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--orange-soft)]/40 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-base font-extrabold text-[var(--navy)]">{ORDER_PRODUCT.name}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-[var(--orange)]">
+                    박스당 {formatWon(ORDER_PRODUCT.unitPrice)}원
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    aria-label="박스 수 줄이기"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--line)] bg-white text-[var(--navy)] transition hover:border-[var(--orange)] disabled:cursor-not-allowed disabled:opacity-40"
+                    onClick={() => changeBoxes(-1)}
+                    disabled={boxCount <= 1}
+                  >
+                    <Minus size={18} />
+                  </button>
+                  <span className="min-w-[3.5rem] text-center text-lg font-extrabold text-[var(--navy)]">
+                    {boxCount}박스
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="박스 수 늘리기"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--line)] bg-white text-[var(--navy)] transition hover:border-[var(--orange)] disabled:cursor-not-allowed disabled:opacity-40"
+                    onClick={() => changeBoxes(1)}
+                    disabled={boxCount >= 99}
+                  >
+                    <Plus size={18} />
+                  </button>
+                </div>
+              </div>
+              <p className="mt-4 border-t border-[var(--line)] pt-3 text-right text-sm text-[var(--muted)]">
+                합계{" "}
+                <strong className="text-lg text-[var(--navy)]">{formatWon(totalAmount)}원</strong>
+              </p>
             </div>
           </div>
 

@@ -13,6 +13,7 @@ export type Order = {
   product: string;
   productLabel: string;
   quantity: string;
+  totalAmount?: number;
   memo: string;
   status: OrderStatus;
   createdAt: string;

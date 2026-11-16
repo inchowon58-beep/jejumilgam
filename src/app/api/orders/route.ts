@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createOrder } from "@/lib/orders";
-import { PRODUCTS } from "@/lib/site";
+import { ORDER_PRODUCT } from "@/lib/site";
 
 export async function POST(req: Request) {
   try {
@@ -8,9 +8,15 @@ export async function POST(req: Request) {
     const name = String(body.name || "").trim();
     const phone = String(body.phone || "").trim();
     const address = String(body.address || "").trim();
-    const product = String(body.product || "5kg").trim();
+    const product = String(body.product || ORDER_PRODUCT.id).trim();
     const quantity = String(body.quantity || "1").trim();
     const memo = String(body.memo || "").trim();
+    const rawTotal = Number(body.totalAmount);
+    const qtyNum = Math.max(1, parseInt(quantity, 10) || 1);
+    const totalAmount =
+      Number.isFinite(rawTotal) && rawTotal > 0
+        ? Math.round(rawTotal)
+        : qtyNum * ORDER_PRODUCT.unitPrice;
 
     if (!name || !phone || !address) {
       return NextResponse.json(
@@ -20,7 +26,9 @@ export async function POST(req: Request) {
     }
 
     const productLabel =
-      PRODUCTS.find((p) => p.id === product)?.name ?? product;
+      product === ORDER_PRODUCT.id
+        ? ORDER_PRODUCT.name
+        : product;
 
     const order = await createOrder({
       name,
@@ -29,6 +37,7 @@ export async function POST(req: Request) {
       product,
       productLabel,
       quantity,
+      totalAmount,
       memo,
     });
 

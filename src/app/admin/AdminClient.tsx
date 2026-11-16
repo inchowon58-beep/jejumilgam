@@ -21,6 +21,7 @@ type OrderItem = {
   product: string;
   productLabel: string;
   quantity: string;
+  totalAmount?: number;
   memo: string;
   status: string;
   createdAt: string;
@@ -293,6 +294,12 @@ export default function AdminClient() {
                     </div>
                     <p className="mt-1 text-sm text-[var(--ink)]">
                       {o.productLabel} × {o.quantity}박스
+                      {o.totalAmount != null && o.totalAmount > 0 && (
+                        <span className="font-semibold text-[var(--orange)]">
+                          {" "}
+                          · {o.totalAmount.toLocaleString("ko-KR")}원
+                        </span>
+                      )}
                     </p>
                     <p className="mt-1 text-sm text-[var(--muted)]">{o.address}</p>
                     {o.memo && <p className="mt-1 text-sm text-[var(--muted)]">메모: {o.memo}</p>}

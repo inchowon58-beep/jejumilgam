@@ -34,37 +34,13 @@ export const SITE = {
 
 export const CTA_LABEL = "진짜 서귀포 감귤 주문하기";
 
-export const PRODUCTS = [
-  {
-    id: "3kg",
-    name: "실속형 3kg",
-    weight: "3kg",
-    desc: "혼자 또는 소가족이 즐기기 좋은 분량",
-    badge: "인기",
-    image: 3,
-  },
-  {
-    id: "5kg",
-    name: "추천 5kg",
-    weight: "5kg",
-    desc: "가정용으로 가장 많이 찾는 사이즈",
-    badge: "BEST",
-    image: 5,
-  },
-  {
-    id: "10kg",
-    name: "대용량 10kg",
-    weight: "10kg",
-    desc: "온 가족·지인 나눔용 실속 박스",
-    badge: "실속",
-    image: 8,
-  },
-  {
-    id: "gift",
-    name: "선물용 세트",
-    weight: "선물포장",
-    desc: "명절·감사 선물용 프리미엄 포장",
-    badge: "선물",
-    image: 10,
-  },
-] as const;
+/** 주문 폼 단일 상품 */
+export const ORDER_PRODUCT = {
+  id: "10kg",
+  name: "서귀포 감귤 10kg",
+  weight: "10kg",
+  unitPrice: 35_000,
+} as const;
+
+/** 상품 섹션 갤러리 이미지 (기존 4컷 유지) */
+export const PRODUCT_GALLERY_IMAGES = [3, 5, 8, 10] as const;
