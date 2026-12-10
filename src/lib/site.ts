@@ -42,5 +42,13 @@ export const ORDER_PRODUCT = {
   unitPrice: 35_000,
 } as const;
 
+/** 계좌이체 결제 안내 */
+export const BANK_ACCOUNT = {
+  bankName: "신한은행",
+  accountNumber: "110-222-824827",
+  accountNumberDigits: "110222824827",
+  holder: "조춘원",
+} as const;
+
 /** 상품 섹션 갤러리 이미지 (기존 4컷 유지) */
 export const PRODUCT_GALLERY_IMAGES = [3, 5, 8, 10] as const;
