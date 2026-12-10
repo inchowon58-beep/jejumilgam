@@ -1,11 +1,12 @@
+import Link from "next/link";
 import { SITE, CTA_LABEL } from "@/lib/site";
 
 export default function FixedCTA() {
   return (
     <div className="fixed-cta">
-      <a href="#order" className="btn-primary">
+      <Link href="/#order" className="btn-primary">
         {CTA_LABEL}
-      </a>
+      </Link>
       <span className="sr-only">{SITE.phoneDisplay}</span>
     </div>
   );

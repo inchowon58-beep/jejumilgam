@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
 import { SITE, CTA_LABEL } from "@/lib/site";
 
 const NAV = [
-  { href: "#problem", label: "박스갈이 주의" },
-  { href: "#philosophy", label: "농장 철학" },
-  { href: "#products", label: "상품" },
+  { href: "/#problem", label: "박스갈이 주의" },
+  { href: "/#philosophy", label: "농장 철학" },
+  { href: "/#products", label: "상품" },
   { href: "/guide", label: "안내글" },
-  { href: "#order", label: "주문" },
+  { href: "/#order", label: "주문" },
 ];
 
 export default function Header() {
@@ -22,20 +23,20 @@ export default function Header() {
       </div>
 
       <div className="container flex h-14 items-center justify-between md:h-16">
-        <a href="#top" className="flex flex-col leading-tight">
+        <Link href="/" className="flex flex-col leading-tight">
           <span className="text-[0.7rem] font-semibold tracking-wide text-[var(--orange)]">
             {SITE.farm}
           </span>
           <span className="text-lg font-extrabold tracking-tight text-[var(--navy)] md:text-xl">
             {SITE.brand}
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-[var(--muted)] lg:flex">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="hover:text-[var(--orange)]">
+            <Link key={item.href} href={item.href} className="hover:text-[var(--orange)]">
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -47,12 +48,12 @@ export default function Header() {
             <Phone size={16} />
             {SITE.phoneDisplay}
           </a>
-          <a
-            href="#order"
+          <Link
+            href="/#order"
             className="hidden rounded-xl bg-[var(--orange)] px-3.5 py-2 text-sm font-bold text-white md:inline-flex"
           >
             {CTA_LABEL}
-          </a>
+          </Link>
           <button
             type="button"
             className="inline-flex rounded-lg p-2 text-[var(--navy)] lg:hidden"
@@ -68,14 +69,14 @@ export default function Header() {
         <div className="border-t border-[var(--line)] bg-white px-4 py-3 lg:hidden">
           <nav className="flex flex-col gap-1">
             {NAV.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--navy)] hover:bg-[var(--orange-soft)]"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
               href={SITE.phoneTel}
