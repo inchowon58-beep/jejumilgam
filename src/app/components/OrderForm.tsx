@@ -1,7 +1,8 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Copy, Landmark, MessageSquare, Minus, Phone, Plus, Send } from "lucide-react";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import { BANK_ACCOUNT, ORDER_PRODUCT, SITE } from "@/lib/site";
 
 type FormState = {
@@ -99,8 +100,18 @@ export default function OrderForm() {
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const purchaseTrackedRef = useRef(false);
 
   const totalAmount = boxCount * ORDER_PRODUCT.unitPrice;
+
+  useEffect(() => {
+    if (!done || purchaseTrackedRef.current) return;
+    purchaseTrackedRef.current = true;
+    trackMetaEvent("Purchase", {
+      value: boxCount * ORDER_PRODUCT.unitPrice,
+      currency: "KRW",
+    });
+  }, [done, boxCount]);
 
   function changeBoxes(delta: number) {
     setBoxCount((n) => Math.max(1, Math.min(99, n + delta)));
@@ -158,6 +169,7 @@ export default function OrderForm() {
                 setDone(false);
                 setForm(initial);
                 setBoxCount(1);
+                purchaseTrackedRef.current = false;
               }}
             >
               다시 작성하기

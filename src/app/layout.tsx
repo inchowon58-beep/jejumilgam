@@ -4,6 +4,7 @@ import { faqJsonLd, orgJsonLd } from "@/lib/faq-data";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FixedCTA from "./components/FixedCTA";
+import MetaPixel from "./components/MetaPixel";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <MetaPixel />
         <Header />
         <main>{children}</main>
         <Footer />
